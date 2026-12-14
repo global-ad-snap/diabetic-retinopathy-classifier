@@ -16,10 +16,10 @@ from sklearn.metrics import (
 )
 from sklearn.preprocessing import label_binarize
 
-DATA_CSV   = r"C:\Users\Jacy Heather\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\data\train.csv"
-IMG_DIR    = r"C:\Users\Jacy Heather\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\data\train_images"
-VISUALS    = r"C:\Users\Jacy Heather\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\visuals"
-MODEL_PATH = r"C:\Users\Jacy Heather\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\src\best_model.pth"
+DATA_CSV   = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\data\train.csv"
+IMG_DIR    = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\data\train_images"
+VISUALS    = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\visuals"
+MODEL_PATH = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\src\best_model.pth"
 IMG_SIZE   = 224
 RANDOM_STATE = 42
 
