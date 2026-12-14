@@ -13,45 +13,20 @@ Try the deployed Streamlit app:
 
 [![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://diabetic-retinopathy-classifier-globaladsnap.streamlit.app/)
 
+> ⚠️ **Not for clinical use.** This is a research and education prototype, not a medical device. It must not be used to diagnose, screen, triage or make treatment decisions. **Do not upload real patient images or any identifiable data to the public demo**: uploads are processed on a third-party host.
+
 ## Overview
-This project implements an explainable deep learning system for automated grading of diabetic retinopathy (DR) from retinal fundus images using ResNet-18 transfer learning trained on the APTOS 2019 Blindness Detection dataset. The model predicts DR severity across five stages (0–4) and provides visual explanations using Grad-CAM and SHAP to highlight retinal regions influencing predictions. A Streamlit web application enables users to upload retinal images, obtain DR severity predictions, and inspect interpretability visualizations for research, educational, and screening-support purposes.
+This project implements an explainable deep learning system for automated grading of diabetic retinopathy (DR) from retinal fundus images using ResNet-18 transfer learning trained on the APTOS 2019 Blindness Detection dataset. The model predicts DR severity across five stages (0–4) and provides visual explanations using Grad-CAM and SHAP to highlight retinal regions influencing predictions. A Streamlit web application enables users to upload retinal images, obtain DR severity predictions, and inspect interpretability visualizations for research and educational purposes only.
 
 ---
 ## Intended Use
 
-This project is intended as a **research and decision-support prototype** demonstrating the application of deep learning techniques to retinal fundus images for diabetic retinopathy severity grading.
+This project is intended as a **research and education prototype** demonstrating the application of deep learning techniques to retinal fundus images for diabetic retinopathy severity grading.
 
-The system is designed for **educational purposes, technical evaluation, and exploratory analysis** only. It is not intended to be used as a standalone diagnostic tool or to replace professional clinical assessment.
+The system is designed for **educational purposes, technical evaluation, and exploratory analysis** only. It is **not** intended for diagnosis, screening, triage, patient prioritisation or any treatment decision, and must not be used with real patient data.
 
 Any real-world clinical deployment would require **external validation, regulatory review, and prospective clinical evaluation**.
 
-## Potential Clinical & Operational Applications
-
-This model is designed as a **population-level screening and decision-support prototype**, not as a standalone diagnostic system.
-
-Potential applications include:
-
-- **Diabetic retinopathy screening support:**
-Assisting large-scale screening programs by flagging retinal images with a higher likelihood of diabetic retinopathy for prioritized review by ophthalmologists.
-
-- **Triage and workflow optimization:**
-Supporting clinicians and screening centers by stratifying images into lower- and higher-risk categories, helping allocate specialist time more efficiently.
-
-- **Clinical decision-support prototyping:**  
-Demonstrating how deep learning predictions combined with visual explanations (Grad-CAM, SHAP) can enhance clinician understanding of image-based risk signals.
-
-- **Quality assurance and model transparency:**
-Using interpretability outputs to audit model behavior, identify failure modes, and support responsible AI development in medical imaging.
-
-- **Medical AI education and training:**
-Serving as a teaching and demonstration tool for clinicians, medical trainees, and data scientists learning about interpretable deep learning in ophthalmology.
-
-- **Health-tech product development:** 
-Acting as a proof-of-concept for startups or research teams developing early-stage AI-assisted retinal screening tools.
-
-These applications assume **retrospective analysis and population-level screening contexts** and are **not intended for real-time clinical diagnosis or treatment decisions without prospective validation and regulatory approval**.
-
----
 ## Features
 - ResNet-18 transfer learning model trained on the APTOS 2019 retinal dataset  
 - Grad-CAM overlays to highlight regions influencing predictions  
@@ -67,6 +42,7 @@ diabetic-retinopathy-classifier/
 │
 ├── README.md                      # Project overview, setup, and usage
 ├── LICENSE                        # Open-source license
+├── MODEL_CARD.md                  # Model card (performance, limits, intended use)
 ├── requirements.txt               # Python dependencies
 │
 ├── data/                          # Dataset placeholders (not included)
@@ -116,8 +92,8 @@ pip install -r requirements.txt
 streamlit run src/app.py
 ```
 
-> Note: Trained model weights are not included in this repository.
-> The model can be reproduced using `train.py`.
+> Note: The trained checkpoint `best_model.pth` (ResNet-18, lowest validation loss) is included for research reproducibility only.
+> It can also be reproduced with `train.py`. Only load checkpoints from sources you trust; prefer `torch.load(path, map_location="cpu", weights_only=True)` with a state dict.
 
 ## Usage (Local Demo)
 
@@ -154,7 +130,7 @@ The following visualizations illustrate how the model interprets retinal images 
 |----------------------|----------------------|
 | ![Grad-CAM](visuals/gradcam_sample.png) | ![SHAP](visuals/shap_sample.png) |
 
-These visual explanations suggest that the model attends to retinal regions commonly associated with diabetic retinopathy, rather than background artifacts.
+On the examples shown, the highlighted regions appear to overlap retinal structures rather than the background. This is anecdotal and has not been tested systematically.
 
 **Grad-CAM Overlay**  
 Highlights the spatial regions most influential in the model’s decision, using class-specific activation maps.
@@ -165,9 +141,9 @@ Reveals pixel-level contributions to the prediction, offering a granular view of
 These interpretability tools provide complementary insights:
 
 - **Grad-CAM** shows *where* the model is looking.  
-- **SHAP** explains *why* the model made its decision.
+- **SHAP** shows which pixels most changed the model's output (not a causal explanation).
 
-Together, they enhance transparency and trust in the diagnostic process.
+Together, they support model inspection and error analysis. They have not been validated against clinician-annotated lesions and should not be treated as clinical explanations.
 
 Interpretability methods are applied post-hoc and reflect model behavior on the provided examples rather than causal clinical reasoning.
 
@@ -184,6 +160,8 @@ Interpretability outputs should be interpreted as tools for model transparency a
 
 ---
 ## Model Info
+
+**Validation results (n = 586, APTOS 2019 split used for checkpoint selection):** accuracy 77.8%, weighted F1 0.784, Cohen's kappa 0.674, quadratic weighted kappa 0.888, macro AUC ≈ 0.94. Referable-DR (grade ≥ 2) sensitivity is 83.7% and 23% of proliferative cases are graded as moderate or lower. There is no external or prospective validation. See [MODEL_CARD.md](MODEL_CARD.md).
 
 - **Architecture**: ResNet-18 (Transfer Learning)  
 - **Input Size**: 224 x 224  
@@ -203,83 +181,27 @@ This project demonstrates capabilities relevant to:
 - Medical imaging AI prototyping
 - Deep learning model development for healthcare data
 - Model interpretability using Grad-CAM and SHAP
-- Interactive decision-support demos using Streamlit
+- Interactive explainability demos using Streamlit
 - Technical documentation and reporting for healthcare AI projects
 
-In a consulting context, this work would be delivered as a **prototype decision-support system**, accompanied by documentation outlining model performance, limitations, and ethical considerations.
+In a consulting context, this work would be delivered as a **research prototype**, accompanied by documentation outlining model performance, limitations, and ethical considerations.
 
 ---
-## Deployment Considerations
+## Requirements Before Any Clinical Use
 
-### Operational Integration
+This prototype is **not deployable** in its current form. Reported performance misses a substantial share of advanced disease (referable-DR sensitivity 83.7%; 23% of proliferative cases graded moderate or lower). Any future clinical work would first need:
 
-Potential deployment environments include clinical decision support systems, business analytics platforms, or API-based inference pipelines. Integration considerations include data availability, workflow compatibility, and stakeholder usability.
-
-### Model Monitoring
-
-Recommended post-deployment monitoring:
-
-- Model performance drift detection
-- Data distribution monitoring
-- KPI tracking aligned with business or clinical outcomes
-- Periodic model recalibration
-
-Continuous monitoring is essential to maintain reliability.
-
-### Human Oversight
-
-For high-impact decisions:
-
-- Human-in-the-loop review recommended
-- AI outputs positioned as decision support rather than autonomous decision-making
-- Clear escalation pathways for uncertain predictions
-
-This is particularly critical in healthcare and financial risk contexts.
-
-### Governance & Compliance Awareness
-
-Deployment should consider:
-
-- Data privacy requirements
-- Auditability and reproducibility
-- Documentation of validation evidence
-- Regulatory context where applicable (e.g., healthcare AI)
-
-Formal validation would be required before operational use.
+- Better performance on severe and proliferative disease, with an operating point chosen for sensitivity
+- Results on a held-out test set and on external datasets from other sites and camera types
+- Subgroup, calibration and image-quality evaluation
+- Prospective evaluation with clinician oversight
+- Data protection, auditability and reproducibility controls
+- Regulatory review and authorisation where applicable
 
 ---
 ## Clinical Impact
 
-### Potential Value Drivers
-
-This project is designed to support measurable operational or financial impact, including:
-
-- Improved decision accuracy
-- Operational efficiency gains
-- Risk reduction
-- Resource optimization
-- Revenue protection or growth
-
-### Example Deployment Benefits
-
-Actual impact depends on deployment context, data quality, and operational integration. Potential benefits may include:
-
-- Reduced operational costs through earlier risk identification
-- Improved allocation of staff, inventory, or marketing resources
-- Enhanced decision support for clinical or business stakeholders
-- Increased transparency and confidence in analytics-driven decisions
-
-### Measurement Considerations
-
-Typical ROI evaluation would include:
-
-- Baseline vs post-deployment performance comparison
-- Cost savings analysis
-- Revenue uplift measurement
-- Error reduction metrics
-- Operational efficiency indicators
-
-Formal ROI validation requires real-world deployment data.
+No clinical or operational impact has been measured. Potential benefits (earlier referral, reduced specialist workload) are hypotheses that would need prospective evaluation. At the current performance, in particular the missed advanced cases, the model is not suitable for screening or triage.
 
 ---
 ## Validation & Reliability Considerations
@@ -290,14 +212,13 @@ Results are dependent on dataset scope, quality, and representativeness. Potenti
 
 ### Model Validation Approach
 
-Validation methods may include:
+- 2,930 of the 3,662 labelled APTOS images were used (selection criteria not documented)
+- Stratified-style 80/20 split: **2,344 training and 586 validation** images
+- The validation split also selected the saved checkpoint (lowest validation loss, epoch 4), so results are optimistic
+- **No separate test set and no external validation**
+- Class-weighted loss and augmentation were used to reduce the effect of class imbalance
 
-- Train/test separation or cross-validation
-- Performance metrics relevant to the use case
-- Sensitivity to class imbalance where applicable
-- Error pattern analysis
-
-These steps help estimate generalization performance but do not replace real-world validation.
+These steps give a rough estimate of performance on similar data but do not replace real-world validation.
 
 ### Clinical / Operational Validation Requirements
 
@@ -316,14 +237,13 @@ Model outputs should be interpreted cautiously:
 
 - Predictions support, not replace, expert decision-making
 - Performance metrics reflect dataset conditions
-- Continuous monitoring is recommended post-deployment
 
 ---
 ## Client-Ready Deliverables 
 In a real-world consulting engagement, this project would be delivered as:
 - Cleaned and documented dataset
-- Trained and validated ML model
-- Model performance report with clinical interpretation
+- Trained ML model with documented validation-split results
+- Model performance report with limitations
 - Explainability artifacts (SHAP / Grad-CAM where applicable)
 - Interactive demo or dashboard (Streamlit)
 - Model card and risk & limitation documentation
