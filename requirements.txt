@@ -13,3 +13,4 @@ tqdm>=4.65
 
 streamlit>=1.25
 opencv-python>=4.7
+seaborn
