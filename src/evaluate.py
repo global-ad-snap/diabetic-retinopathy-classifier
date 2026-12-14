@@ -16,10 +16,12 @@ from sklearn.metrics import (
 )
 from sklearn.preprocessing import label_binarize
 
-DATA_CSV   = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\data\train.csv"
-IMG_DIR    = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\data\train_images"
-VISUALS    = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\visuals"
-MODEL_PATH = r"C:\Users\Helena W.\Desktop\MLorAI_Healthcare\Diabetic Retinopathy Classifier\src\best_model.pth"
+# ── Paths (relative to the project folder) ─────────────────────────
+ROOT       = Path(__file__).resolve().parent.parent
+DATA_CSV   = ROOT / "data" / "train.csv"
+IMG_DIR    = ROOT / "data" / "train_images"
+VISUALS    = ROOT / "visuals"
+MODEL_PATH = ROOT / "src" / "best_model.pth"
 IMG_SIZE   = 224
 RANDOM_STATE = 42
 
